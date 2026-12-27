@@ -6,6 +6,7 @@ import { useCatalog } from "./catalog-context";
 import { FooterWordmark } from "./footer-wordmark";
 import { useLang } from "./language";
 import { Reveal } from "./reveal";
+import { toTop } from "./to-top";
 
 const links = [
   { key: "home" as const, href: "/" },
@@ -51,7 +52,7 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-3">
                 {links.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={link}>{t[item.key]}</Link>
+                    <Link href={item.href} onClick={item.href === "/" ? toTop : undefined} className={link}>{t[item.key]}</Link>
                   </li>
                 ))}
               </ul>

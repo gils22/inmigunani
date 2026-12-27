@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Loading } from "@/components/admin/loading";
 import { Suspense, type ReactNode } from "react";
 import { IdleLogout } from "@/components/admin/idle-logout";
 import { AdminMenu } from "@/components/admin/menu";
@@ -29,7 +30,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       </header>
       {/* pb: ruang untuk tab bar di ponsel. */}
       <main className="mx-auto max-w-[960px] px-4 pb-28 pt-5 md:pb-10">
-        <Suspense fallback={<p className="text-sm text-neutral-500">Memuat…</p>}>{children}</Suspense>
+        <Suspense fallback={<Loading />}>{children}</Suspense>
       </main>
     </div>
   );

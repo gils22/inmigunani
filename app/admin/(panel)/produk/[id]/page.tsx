@@ -1,3 +1,4 @@
+import { Loading } from "@/components/admin/loading";
 import { asc, eq } from "drizzle-orm";
 import { ChevronDown, ChevronLeft, Plus, X } from "lucide-react";
 import Link from "next/link";
@@ -19,7 +20,7 @@ import { addSize, deleteSize, saveProduct, saveStock } from "../../../actions";
 
 export default function ProductPage({ params }: PageProps<"/admin/produk/[id]">) {
   return (
-    <Suspense fallback={<p className="text-sm text-neutral-500">Memuat…</p>}>
+    <Suspense fallback={<Loading />}>
       <Product params={params} />
     </Suspense>
   );

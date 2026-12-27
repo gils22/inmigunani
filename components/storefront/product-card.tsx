@@ -31,14 +31,14 @@ export function ProductCard({ product, sizes }: { product: Product; sizes: strin
           />
         )}
         {isSoldOut(product) && (
-          <span className="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-xs font-semibold uppercase text-white">{lang === "id" ? "Stok habis" : "Sold out"}</span>
+          <span className="absolute left-2 top-2 rounded-full bg-black px-2 py-0.5 text-[10px] font-semibold uppercase text-white sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs">{lang === "id" ? "Stok habis" : "Sold out"}</span>
         )}
         {/* Bar naik dari bawah kartu saat hover, seperti di referensi. */}
         <span className="absolute inset-x-0 bottom-0 flex h-[46px] translate-y-full items-center justify-center rounded-b-[8px] bg-black text-base uppercase text-white transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none">
           {lang === "id" ? "Lihat produk" : "View product"}
         </span>
       </div>
-      <p className="mt-3 text-base">{name}</p>
+      <p className="mt-2 text-sm leading-snug sm:mt-3 sm:text-base">{name}</p>
       <p className="mt-1 text-sm font-bold">{formatPrice(product.price)}</p>
     </Link>
   );

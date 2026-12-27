@@ -1,3 +1,4 @@
+import { Loading } from "@/components/admin/loading";
 import { eq } from "drizzle-orm";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
@@ -18,7 +19,7 @@ import { deleteOrder, savePayment } from "../../../actions";
 
 export default function OrderPage({ params }: PageProps<"/admin/pesanan/[id]">) {
   return (
-    <Suspense fallback={<p className="text-sm text-neutral-500">Memuat…</p>}>
+    <Suspense fallback={<Loading />}>
       <Order params={params} />
     </Suspense>
   );

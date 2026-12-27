@@ -1,3 +1,4 @@
+import { Loading } from "@/components/admin/loading";
 import { sql } from "drizzle-orm";
 import { Suspense } from "react";
 import { DateFilter } from "@/components/admin/date-filter";
@@ -10,7 +11,7 @@ import { formatPrice } from "@/lib/products";
 
 export default function FinancePage({ searchParams }: PageProps<"/admin/keuangan">) {
   return (
-    <Suspense fallback={<p className="text-sm text-neutral-500">Memuat…</p>}>
+    <Suspense fallback={<Loading />}>
       <Finance searchParams={searchParams} />
     </Suspense>
   );

@@ -1,3 +1,4 @@
+import { Loading } from "@/components/admin/loading";
 import { asc, inArray, sql } from "drizzle-orm";
 import { Eye, Plus } from "lucide-react";
 import Image from "next/image";
@@ -16,7 +17,7 @@ const PER_PAGE = 10;
 
 export default function ProductsPage({ searchParams }: PageProps<"/admin/produk">) {
   return (
-    <Suspense fallback={<p className="text-sm text-neutral-500">Memuat…</p>}>
+    <Suspense fallback={<Loading />}>
       <Products searchParams={searchParams} />
     </Suspense>
   );

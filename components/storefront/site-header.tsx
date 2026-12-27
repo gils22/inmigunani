@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { setCartOpen, useCart } from "./cart";
 import { useCatalog } from "./catalog-context";
+import { toTop } from "./to-top";
 import { setLang, useLang } from "./language";
 
 const links = [
@@ -16,6 +17,8 @@ const links = [
   { key: "about" as const, href: "/about" },
   { key: "contact" as const, href: "/contact" },
 ].filter((link) => isShown(link.href));
+// Kalau tinggal Beranda, menu disembunyikan dan logo pindah ke kiri (logo sudah menuju beranda).
+const hasMenu = links.length > 1;
 
 const text = {
   id: { home: "Beranda", about: "Tentang", contact: "Kontak", open: "Buka menu", close: "Tutup menu", cart: "Buka keranjang", cartHint: "Keranjang", switch: "Ganti ke bahasa Inggris" },
@@ -51,25 +54,29 @@ export function SiteHeader() {
       }`}
     >
       <Collapsible open={open} onOpenChange={setOpen}>
-        <div className="mx-auto grid h-[72px] w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:gap-3 sm:px-6">
-          {/* Ponsel: tombol menu. Layar md ke atas: tautan berjajar. */}
-          <CollapsibleTrigger aria-label={open ? t.close : t.open} className="relative -ml-2 size-10 cursor-pointer justify-self-start md:hidden">
-            <span className={`absolute left-2 h-0.5 w-6 bg-black transition-all duration-300 ${open ? "top-[19px] rotate-45" : "top-[14px]"}`} />
-            <span className={`absolute left-2 h-0.5 w-6 bg-black transition-all duration-300 ${open ? "top-[19px] -rotate-45" : "top-[24px]"}`} />
-          </CollapsibleTrigger>
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-6 md:flex">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} className="group block h-[22px] overflow-hidden text-base font-medium leading-[22px] text-black">
-                {/* Teks bergulir saat hover: salinan kedua naik dari bawah. */}
-                <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-1/2 group-focus-visible:-translate-y-1/2 motion-reduce:transition-none">
-                  <span className="block">{t[link.key]}</span>
-                  <span aria-hidden="true" className="block">{t[link.key]}</span>
-                </span>
-              </Link>
-            ))}
-          </nav>
+        <div className={`mx-auto h-[72px] w-full max-w-[1440px] items-center gap-2 px-4 sm:gap-3 sm:px-6 ${hasMenu ? "grid grid-cols-[1fr_auto_1fr]" : "flex justify-between"}`}>
+          {hasMenu && (
+            <>
+              {/* Ponsel: tombol menu. Layar md ke atas: tautan berjajar. */}
+              <CollapsibleTrigger aria-label={open ? t.close : t.open} className="relative -ml-2 size-10 cursor-pointer justify-self-start md:hidden">
+                <span className={`absolute left-2 h-0.5 w-6 bg-black transition-all duration-300 ${open ? "top-[19px] rotate-45" : "top-[14px]"}`} />
+                <span className={`absolute left-2 h-0.5 w-6 bg-black transition-all duration-300 ${open ? "top-[19px] -rotate-45" : "top-[24px]"}`} />
+              </CollapsibleTrigger>
+              <nav aria-label="Navigasi utama" className="hidden items-center gap-6 md:flex">
+                {links.map((link) => (
+                  <Link key={link.href} href={link.href} className="group block h-[22px] overflow-hidden text-base font-medium leading-[22px] text-black">
+                    {/* Teks bergulir saat hover: salinan kedua naik dari bawah. */}
+                    <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-1/2 group-focus-visible:-translate-y-1/2 motion-reduce:transition-none">
+                      <span className="block">{t[link.key]}</span>
+                      <span aria-hidden="true" className="block">{t[link.key]}</span>
+                    </span>
+                  </Link>
+                ))}
+              </nav>
+            </>
+          )}
 
-          <Link href="/" onClick={() => setOpen(false)} className="justify-self-center">
+          <Link href="/" onClick={(event) => { setOpen(false); toTop(event); }} className="justify-self-center">
             <Image src="/logo.png" alt="in.migunani, beranda" width={160} height={54} priority className="h-auto w-[96px] sm:w-[132px]" />
           </Link>
 
@@ -105,15 +112,17 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <CollapsibleContent className="absolute inset-x-0 top-full h-(--collapsible-panel-height) overflow-hidden bg-white shadow-[0_6px_10px_-4px_rgba(0,0,0,0.15)] transition-[height] duration-300 data-ending-style:h-0 data-starting-style:h-0 md:hidden">
-          <nav aria-label="Menu" className="flex flex-col items-center py-2">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="w-full py-3 text-center text-base">
-                {t[link.key]}
-              </Link>
-            ))}
-          </nav>
-        </CollapsibleContent>
+        {hasMenu && (
+          <CollapsibleContent className="absolute inset-x-0 top-full h-(--collapsible-panel-height) overflow-hidden bg-white shadow-[0_6px_10px_-4px_rgba(0,0,0,0.15)] transition-[height] duration-300 data-ending-style:h-0 data-starting-style:h-0 md:hidden">
+            <nav aria-label="Menu" className="flex flex-col items-center py-2">
+              {links.map((link) => (
+                <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="w-full py-3 text-center text-base">
+                  {t[link.key]}
+                </Link>
+              ))}
+            </nav>
+          </CollapsibleContent>
+        )}
       </Collapsible>
     </header>
   );

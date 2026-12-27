@@ -32,10 +32,10 @@ export function ProductGrid() {
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8">
         {products.slice(0, SHOW.productsPage ? 4 : undefined).map((product, index) => (
           <Reveal key={product.slug} delay={(index % 2) * 120}>
-            <ProductCard product={product} sizes="(min-width: 640px) 50vw, 100vw" />
+            <ProductCard product={product} sizes="50vw" />
           </Reveal>
         ))}
       </div>
