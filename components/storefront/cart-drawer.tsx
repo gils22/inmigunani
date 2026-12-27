@@ -4,6 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Trash2, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SHOW } from "@/lib/features";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatPrice } from "@/lib/products";
 import { useCatalog } from "./catalog-context";
@@ -66,7 +67,7 @@ export function CartDrawer() {
           {lines.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-5 px-5 text-center">
               <p>{t.empty}</p>
-              <Link href="/products" onClick={() => setCartOpen(false)} className="inline-flex min-h-12 items-center rounded-full bg-black px-8 font-medium text-white">
+              <Link href={SHOW.productsPage ? "/products" : "/#produk"} onClick={() => setCartOpen(false)} className="inline-flex min-h-12 items-center rounded-full bg-black px-8 font-medium text-white">
                 {t.browse}
               </Link>
             </div>

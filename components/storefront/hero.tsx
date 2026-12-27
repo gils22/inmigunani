@@ -1,5 +1,6 @@
 "use client";
 
+import { SHOW } from "@/lib/features";
 import { photoFor, textFor } from "@/lib/content";
 import { useCatalog } from "./catalog-context";
 import { useLang } from "./language";
@@ -63,9 +64,11 @@ export function Hero() {
       </h1>
 
       <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none flex items-center gap-4">
-        <Link href="/products" className="inline-flex min-h-12 items-center rounded-full bg-white px-8 text-base font-medium text-black transition-colors hover:bg-black hover:text-white">
-          {t.cta}
-        </Link>
+        {SHOW.productsPage && (
+          <Link href="/products" className="inline-flex min-h-12 items-center rounded-full bg-white px-8 text-base font-medium text-black transition-colors hover:bg-black hover:text-white">
+            {t.cta}
+          </Link>
+        )}
         <span className="hidden text-base font-semibold text-white sm:inline">{t.tagline}</span>
       </div>
     </section>

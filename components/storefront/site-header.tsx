@@ -4,6 +4,7 @@ import { ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { isShown } from "@/lib/features";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { setCartOpen, useCart } from "./cart";
@@ -14,7 +15,7 @@ const links = [
   { key: "home" as const, href: "/" },
   { key: "about" as const, href: "/about" },
   { key: "contact" as const, href: "/contact" },
-];
+].filter((link) => isShown(link.href));
 
 const text = {
   id: { home: "Beranda", about: "Tentang", contact: "Kontak", open: "Buka menu", close: "Tutup menu", cart: "Buka keranjang", cartHint: "Keranjang", switch: "Ganti ke bahasa Inggris" },

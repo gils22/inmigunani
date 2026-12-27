@@ -8,6 +8,7 @@ import { ProductGrid } from "@/components/storefront/product-grid";
 import { SiteFooter } from "@/components/storefront/site-footer";
 import { SiteHeader } from "@/components/storefront/site-header";
 import { getCatalog } from "@/lib/catalog";
+import { SHOW } from "@/lib/features";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -40,9 +41,9 @@ export default async function Home() {
         <Hero />
         <ProductGrid />
       </div>
-      <BrandStory />
+      {SHOW.story && <BrandStory />}
       <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 sm:pb-24">
-        <Collections />
+        {SHOW.collections && <Collections />}
         <ContactBanner />
       </div>
       <SiteFooter />

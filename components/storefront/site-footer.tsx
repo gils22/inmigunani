@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { isShown } from "@/lib/features";
 import { useCatalog } from "./catalog-context";
 import { FooterWordmark } from "./footer-wordmark";
 import { useLang } from "./language";
@@ -10,7 +11,7 @@ const links = [
   { key: "home" as const, href: "/" },
   { key: "products" as const, href: "/products" },
   { key: "about" as const, href: "/about" },
-];
+].filter((item) => isShown(item.href));
 
 const text = {
   id: {

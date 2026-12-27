@@ -3,6 +3,7 @@
 import { ShoppingCartPlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SHOW } from "@/lib/features";
 import { useEffect, useRef, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -107,10 +108,14 @@ export function ProductDetail({ product }: { product: Product }) {
               <BreadcrumbLink render={<Link href="/" />} className="text-black">{t.home}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink render={<Link href="/products" />} className="text-black">{t.products}</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
+            {SHOW.productsPage && (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink render={<Link href="/products" />} className="text-black">{t.products}</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+              </>
+            )}
             <BreadcrumbItem>
               <BreadcrumbPage className="text-neutral-500">{name}</BreadcrumbPage>
             </BreadcrumbItem>
@@ -238,7 +243,7 @@ export function ProductDetail({ product }: { product: Product }) {
       <section className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20">
         <div className="mb-8 flex items-end justify-between gap-4">
           <h2 className="text-[28px] font-medium sm:text-4xl">{t.more}</h2>
-          <Link href="/products" className="shrink-0 text-sm font-medium underline underline-offset-8 sm:text-lg">{t.all}</Link>
+          {SHOW.productsPage && <Link href="/products" className="shrink-0 text-sm font-medium underline underline-offset-8 sm:text-lg">{t.all}</Link>}
         </div>
         <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((other, index) => (
