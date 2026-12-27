@@ -1,0 +1,9 @@
+Foto contoh dari Wikimedia Commons, lisensi CC0. Bukan foto in.migunani; ganti dengan foto asli.
+kedai.jpg: https://commons.wikimedia.org/wiki/File:Coffee_in_Montreal_(Unsplash).jpg
+kopi.jpg: https://commons.wikimedia.org/wiki/File:Latte_art_4.jpg
+sosmed.jpg: https://commons.wikimedia.org/wiki/File:Empty_coffee_shop_interior_with_wooden_table_and_water_skis.jpg
+tentang.jpg: https://commons.wikimedia.org/wiki/File:Cozy_coffee_shop_corner_(Unsplash).jpg
+kontak.jpg: https://commons.wikimedia.org/wiki/File:Coffee_machine_grinding_beans_(Unsplash).jpg
+privasi.jpg: https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg
+produk.jpg: https://www.rawpixel.com/image/11515800/t-shirts-hanging-wooden-hangers (CC0, rawpixel)
+instagram.png: tangkapan layar profil Instagram in.migunani, dari pemilik proyek.

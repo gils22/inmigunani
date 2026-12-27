@@ -7,8 +7,34 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+  @keyframes wiggle {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: -3deg;
+    }
+    25% {
+      translate: 6px -14px;
+      rotate: 2deg;
+    }
+    50% {
+      translate: 0 0;
+      rotate: 4deg;
+    }
+    75% {
+      translate: -6px -14px;
+      rotate: -2deg;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -127,4 +153,35 @@
   html {
     @apply font-sans;
   }
+}
+/* ProductRail (/display) membawa font sendiri; paksa ikut Helvetica. */
+html .prg-rail {
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Animasi scroll (components/storefront/reveal.tsx). */
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 40px;
+}
+[data-reveal="hidden"][data-zoom] {
+  translate: 0 80px;
+  scale: 0.9;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="hidden"] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+[data-reveal="shown"] {
+  transition-property: opacity, translate, scale;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal="shown"][data-zoom] {
+  transition-duration: 1100ms;
 }
