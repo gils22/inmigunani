@@ -6,7 +6,7 @@ import { IdleLogout } from "@/components/admin/idle-logout";
 import { AdminMenu } from "@/components/admin/menu";
 import { AdminNav } from "@/components/admin/nav";
 
-export const metadata: Metadata = { title: "Dashboard | in.migunani", robots: { index: false } };
+export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 // viewport-fit: supaya tab bar tidak tertutup garis gestur di ponsel.
 export const viewport: Viewport = { viewportFit: "cover", themeColor: "#ffffff" };
 

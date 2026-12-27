@@ -5,7 +5,7 @@ import { ActionForm } from "@/components/admin/action-form";
 import { button, field } from "@/components/admin/ui";
 import { login } from "../actions";
 
-export const metadata: Metadata = { title: "Login admin | in.migunani", robots: { index: false } };
+export const metadata: Metadata = { title: "Login admin", robots: { index: false } };
 
 export default function LoginPage() {
   return (

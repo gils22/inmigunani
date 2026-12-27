@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { AboutContent } from "@/components/storefront/about-content";
 import { SiteFooter } from "@/components/storefront/site-footer";
 import { SiteHeader } from "@/components/storefront/site-header";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Tentang | in.migunani",
-};
+export const metadata: Metadata = pageMetadata("/about", "Tentang", "Kenalan dengan in.migunani, kedai kopi di Pakualaman, Yogyakarta.");
 
 export default function Page() {
   return (

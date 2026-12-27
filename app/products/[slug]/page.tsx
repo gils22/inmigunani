@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { JsonLd } from "@/components/storefront/json-ld";
 import { ProductDetail } from "@/components/storefront/product-detail";
 import { SiteFooter } from "@/components/storefront/site-footer";
 import { SiteHeader } from "@/components/storefront/site-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCatalog } from "@/lib/catalog";
+import { formatPrice, isSoldOut, type Product as CatalogProduct } from "@/lib/products";
+import { absoluteUrl, pageMetadata, SITE_NAME } from "@/lib/site";
 
 export async function generateStaticParams() {
   const { products } = await getCatalog();
@@ -16,7 +19,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const product = (await getCatalog()).products.find((item) => item.slug === slug);
-  return { title: product ? `${product.name.id} | in.migunani` : "in.migunani" };
+  if (!product) return {};
+  const description = describe(product);
+  return {
+    ...pageMetadata(`/products/${slug}`, product.name.id, description),
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "id_ID", images: product.images.slice(0, 1).map((image) => image.src) },
+  };
 }
 
 export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -37,7 +45,33 @@ async function Product({ params }: Pick<PageProps<"/products/[slug]">, "params">
   const product = (await getCatalog()).products.find((item) => item.slug === slug);
   if (!product) notFound();
 
-  return <ProductDetail key={product.slug} product={product} />;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name.id,
+    description: describe(product),
+    image: product.images.map((image) => absoluteUrl(image.src)),
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: {
+      "@type": "Offer",
+      url: absoluteUrl(`/products/${slug}`),
+      price: product.price,
+      priceCurrency: "IDR",
+      availability: `https://schema.org/${isSoldOut(product) ? "OutOfStock" : "InStock"}`,
+    },
+  };
+
+  return (
+    <>
+      <JsonLd data={data} />
+      <ProductDetail key={product.slug} product={product} />
+    </>
+  );
+}
+
+function describe(product: CatalogProduct) {
+  const facts = (product.facts ?? []).map((fact) => fact.id).join(", ");
+  return `${product.name.id}, ${formatPrice(product.price)}.${facts ? ` ${facts}.` : ""} Merchandise in.migunani, Yogyakarta.`;
 }
 
 function ProductSkeleton() {
