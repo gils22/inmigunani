@@ -29,7 +29,7 @@ export function Hero() {
   const { content } = useCatalog();
   const photo = photoFor(content, "heroPhoto");
   return (
-    <section className="relative isolate flex h-[calc(100svh-96px)] max-h-[820px] min-h-[560px] flex-col justify-between overflow-hidden rounded-[12px] bg-[#a1988c] p-6 sm:p-10">
+    <section className="relative isolate flex h-[calc(100svh-96px)] max-h-[820px] min-h-[560px] flex-col justify-between overflow-hidden bg-[#a1988c] p-6 sm:p-10">
       {photo ? (
         <div className="absolute inset-0 -z-10">
           <Image src={photo} alt="" fill priority sizes="(min-width: 1440px) 1392px, 100vw" className="object-cover" />
