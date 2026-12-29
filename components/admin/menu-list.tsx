@@ -1,13 +1,13 @@
 "use client";
 
-import { ChevronDown, ExternalLink, LogOut, Menu, Store, UserRound, Wallet } from "lucide-react";
+import { ChevronDown, ExternalLink, LogOut, Menu, Store, Tags, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { logout } from "@/app/admin/actions";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 const links = [
-  { href: "/admin/keuangan", label: "Keuangan", icon: Wallet },
+  { href: "/admin/kategori", label: "Kategori", icon: Tags },
   { href: "/admin/profil", label: "Profil admin", icon: UserRound },
   { href: "/", label: "Lihat toko", icon: ExternalLink },
 ];

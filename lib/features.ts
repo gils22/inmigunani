@@ -1,6 +1,8 @@
-// Saklar halaman dan bagian beranda. Ubah jadi true untuk menampilkannya lagi, lalu deploy ulang.
+// Saklar halaman dan bagian beranda yang disimpan dulu, beserta isian pengelolanya di dashboard.
+// Ganti `false` menjadi `true` untuk menayangkan, atau menjadi `local` supaya tampil di `next dev` saja.
+
 export const SHOW = {
-  /** Halaman /products (tujuan tombol "Lihat koleksi"). Halaman detail tiap produk tetap hidup. */
+  /** Halaman /products (tujuan tombol "Lihat koleksi"). Halaman detail tiap produk selalu hidup. */
   productsPage: false,
   aboutPage: false,
   contactPage: false,
@@ -8,6 +10,8 @@ export const SHOW = {
   story: false,
   /** Beranda: bagian "Jelajahi IN.MIGUNANI". */
   collections: false,
+  /** Dashboard Keuangan: tombol "Unduh Excel (CSV)". */
+  financeExport: false,
 };
 
 const pages: Record<string, boolean> = { "/products": SHOW.productsPage, "/about": SHOW.aboutPage, "/contact": SHOW.contactPage };

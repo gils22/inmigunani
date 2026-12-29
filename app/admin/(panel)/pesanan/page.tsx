@@ -1,10 +1,11 @@
 import { Loading } from "@/components/admin/loading";
-import { and, desc, sql } from "drizzle-orm";
+import { and, desc, ilike, sql } from "drizzle-orm";
 import { Eye, Plus, Shirt } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DateFilter } from "@/components/admin/date-filter";
+import { OrderSearch } from "@/components/admin/order-search";
 import { Pager } from "@/components/admin/pager";
 import { button, card } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth/admin";
@@ -27,14 +28,21 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/pesanan">, "searc
   await requireAdmin();
   const query = await searchParams;
   const { from, to } = readRange(query.dari, query.sampai);
-  const period = and(from ? sql`(${orders.createdAt} at time zone 'Asia/Jakarta')::date between ${from}::date and ${to}::date` : undefined);
+  const search = typeof query.cari === "string" ? query.cari.trim().slice(0, 60) : "";
+  const period = and(
+    from ? sql`(${orders.createdAt} at time zone 'Asia/Jakarta')::date between ${from}::date and ${to}::date` : undefined,
+    // % dan _ di-escape supaya dicari apa adanya, bukan sebagai pola.
+    search ? ilike(orders.customerName, `%${search.replace(/[\\%_]/g, "\\$&")}%`) : undefined,
+  );
+  // Tanggal dan pencarian saling dipertahankan.
+  const filters: Record<string, string> = { ...(from && { dari: from, sampai: to }), ...(search && { cari: search }) };
   const count = await db.$count(orders, period);
   const pages = Math.max(1, Math.ceil(count / PER_PAGE));
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(query.hal)) || 1));
   const list = await db.select().from(orders).where(period).orderBy(desc(orders.number)).limit(PER_PAGE).offset((page - 1) * PER_PAGE);
   const items = list.length ? await itemsOf(list.map((order) => order.id)) : [];
   const href = (next: number) => {
-    const params = new URLSearchParams(from ? { dari: from, sampai: to } : {});
+    const params = new URLSearchParams(filters);
     if (next > 1) params.set("hal", String(next));
     return `/admin/pesanan${params.size ? `?${params}` : ""}`;
   };
@@ -47,11 +55,16 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/pesanan">, "searc
           <Plus className="size-4" aria-hidden /> Pesanan
         </Link>
       </div>
-      <div className="mt-4">
-        <DateFilter key={`${from}-${to}`} from={from} to={to} path="/admin/pesanan" />
+      {/* HP: cari di atas tanggal. Desktop: satu baris, tanggal di kiri dan cari di ujung kanan. */}
+      <div className="mt-4 flex flex-col gap-2 lg:flex-row-reverse lg:justify-between">
+        <OrderSearch search={search} from={from} to={to} />
+        <DateFilter key={`${from}-${to}`} from={from} to={to} path="/admin/pesanan" search={search} />
       </div>
-      <p className="mt-3 text-sm text-neutral-500">{count} pesanan</p>
-      {count === 0 && <p className={`${card} mt-3 text-sm text-neutral-500`}>{from ? "Tidak ada pesanan pada tanggal ini." : "Belum ada pesanan. Setelah barang dikirim, ketuk + Pesanan lalu tempel chat dari pemesan."}</p>}
+      <p className="mt-3 text-sm text-neutral-500">
+        {count} pesanan
+        {search && <> untuk &quot;{search}&quot;</>}
+      </p>
+      {count === 0 && <p className={`${card} mt-3 text-sm text-neutral-500`}>{search ? "Tidak ada pembeli dengan nama itu." : from ? "Tidak ada pesanan pada tanggal ini." : "Belum ada pesanan. Setelah barang dikirim, ketuk + Pesanan lalu tempel chat dari pemesan."}</p>}
       <ul className="mt-3 space-y-3">
         {list.map((order) => {
           const own = items.filter((item) => item.orderId === order.id);

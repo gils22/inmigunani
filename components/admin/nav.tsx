@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardList, House, Shirt, Tags } from "lucide-react";
+import { ClipboardList, House, Shirt, Wallet } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -8,7 +8,7 @@ const links = [
   { href: "/admin", label: "Beranda", icon: House },
   { href: "/admin/pesanan", label: "Pesanan", icon: ClipboardList },
   { href: "/admin/produk", label: "Produk", icon: Shirt },
-  { href: "/admin/kategori", label: "Kategori", icon: Tags },
+  { href: "/admin/keuangan", label: "Keuangan", icon: Wallet },
 ];
 
 /** Di ponsel menjadi tab bar di bawah layar, di layar lebar menjadi menu di header. */

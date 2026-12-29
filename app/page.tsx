@@ -23,7 +23,7 @@ export default async function Home() {
         "@type": "CafeOrCoffeeShop",
         name: SITE_NAME,
         url: absoluteUrl("/"),
-        logo: absoluteUrl("/icon.png"),
+        logo: absoluteUrl("/apple-icon.png"),
         image: absoluteUrl("/foto/kedai.jpg"),
         telephone: `+${info.whatsapp}`,
         address: { "@type": "PostalAddress", streetAddress: info.address, addressLocality: "Yogyakarta", addressCountry: "ID" },
