@@ -67,6 +67,8 @@ export function ProductDetail({ product }: { product: Product }) {
     api.on("select", onSelect);
     return () => {
       api.off("select", onSelect);
+      // Halaman yang ditinggalkan tetap disimpan Next, tapi slidernya mulai lagi dari foto pertama.
+      setActive(0);
     };
   }, [api]);
 
@@ -126,7 +128,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   onClick={() => api?.scrollTo(index)}
                   aria-label={image.label[lang]}
                   aria-current={active === index}
-                  className={`relative size-16 cursor-pointer overflow-hidden rounded-[8px] border bg-white sm:size-[84px] ${active === index ? "border-black/40" : "border-transparent"}`}
+                  className={`relative size-16 cursor-pointer overflow-hidden border bg-white sm:size-[84px] ${active === index ? "border-black/40" : "border-transparent"}`}
                 >
                   <Image src={image.src} alt="" fill sizes="84px" className="object-contain p-1.5" />
                 </button>
@@ -136,7 +138,7 @@ export function ProductDetail({ product }: { product: Product }) {
               <CarouselContent className="ml-0">
                 {images.map((image, index) => (
                   <CarouselItem key={image.src} className="pl-0">
-                    <div className="relative aspect-square overflow-hidden rounded-[12px] bg-white">
+                    <div className="relative aspect-square overflow-hidden bg-white">
                       <Image
                         src={image.src}
                         alt={`${name}, ${image.label[lang]}`}
