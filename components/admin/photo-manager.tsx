@@ -53,7 +53,7 @@ export function PhotoManager({ productId, photos }: { productId: string; photos:
       <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {photos.map((photo, index) => (
           <li key={photo.id} className="overflow-hidden rounded-[12px] border border-neutral-200">
-            <div className="relative aspect-square bg-[#f4f4f4]">
+            <div className="relative aspect-square bg-white">
               <Image src={photo.url} alt={`Foto ${index + 1}`} fill sizes="(min-width: 640px) 220px, 50vw" className="object-contain p-2" />
               <span className="absolute left-2 top-2 rounded-full bg-black px-2 py-0.5 text-xs text-white">{index === 0 ? "Utama" : index + 1}</span>
             </div>

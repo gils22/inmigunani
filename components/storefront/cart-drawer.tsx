@@ -76,7 +76,7 @@ export function CartDrawer() {
               <ul className="flex-1 divide-y divide-neutral-100 overflow-y-auto px-5">
                 {lines.map((line) => (
                   <li key={`${line.slug}-${line.size}`} className="flex gap-4 py-4">
-                    <Link href={`/products/${line.slug}`} onClick={() => setCartOpen(false)} className="relative size-20 shrink-0 overflow-hidden rounded-[8px] bg-[#f4f4f4]">
+                    <Link href={`/products/${line.slug}`} onClick={() => setCartOpen(false)} className="relative size-20 shrink-0 overflow-hidden rounded-[8px] bg-white">
                       <Image src={line.product.images[0].src} alt={line.product.name[lang]} fill sizes="80px" className="object-contain p-1.5" />
                     </Link>
                     <div className="min-w-0 flex-1">

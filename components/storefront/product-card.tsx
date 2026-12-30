@@ -12,7 +12,7 @@ export function ProductCard({ product, sizes }: { product: Product; sizes: strin
 
   return (
     <Link href={`/products/${product.slug}`} className="group block">
-      <div className="relative aspect-square overflow-hidden rounded-[12px] bg-[#f4f4f4]">
+      <div className="relative aspect-square overflow-hidden rounded-[12px] bg-white">
         {/* Saat hover: foto berganti ke urutan kedua (kalau ada) sambil membesar. */}
         <Image
           src={first.src}

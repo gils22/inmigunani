@@ -74,7 +74,7 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/produk">, "sear
           const cover = photos.find((photo) => photo.productId === product.id);
           return (
             <li key={product.id} className={`${card} flex items-center gap-3`}>
-              <div className="relative size-20 shrink-0 overflow-hidden rounded-[12px] bg-[#f4f4f4]">
+              <div className="relative size-20 shrink-0 overflow-hidden rounded-[12px] bg-white">
                 {cover && <Image src={cover.url} alt="" fill sizes="80px" className={`object-contain p-1.5 ${product.stock === 0 ? "opacity-40" : ""}`} />}
               </div>
               <div className="min-w-0 flex-1">

@@ -72,7 +72,7 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/pesanan">, "searc
           const cancelled = order.status === "batal";
           return (
             <li key={order.id} className={`${card} flex items-center gap-3`}>
-              <div className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-[#f4f4f4]">
+              <div className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white">
                 {photo ? <Image src={photo} alt="" fill sizes="64px" className="object-contain p-1" /> : <Shirt className="size-5 text-neutral-400" aria-hidden />}
               </div>
               <div className="min-w-0 flex-1">

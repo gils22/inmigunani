@@ -61,7 +61,7 @@ export function ProductForm({ categories }: { categories: { id: string; name: st
         <p className="mt-1 text-sm text-neutral-500">Foto lain bisa ditambahkan setelah produk disimpan.</p>
         {photo && (
           // eslint-disable-next-line @next/next/no-img-element -- pratinjau dari berkas di perangkat
-          <img src={photo.preview} alt="Pratinjau foto produk" className="mt-3 aspect-square w-40 rounded-[12px] bg-[#f4f4f4] object-contain p-2" />
+          <img src={photo.preview} alt="Pratinjau foto produk" className="mt-3 aspect-square w-40 rounded-[12px] bg-white object-contain p-2" />
         )}
         <label className="mt-3 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-300 px-5 text-sm font-medium sm:w-fit">
           <ImagePlus className="size-4" aria-hidden />
