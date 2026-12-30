@@ -10,6 +10,8 @@ export const SHOW = {
   story: false,
   /** Beranda: bagian "Jelajahi IN.MIGUNANI". */
   collections: false,
+  /** Beranda: ajakan "Ikuti kami di Instagram". */
+  social: false,
   /** Dashboard Keuangan: tombol "Unduh Excel (CSV)". */
   financeExport: false,
 };

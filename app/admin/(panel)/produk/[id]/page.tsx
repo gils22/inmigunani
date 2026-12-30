@@ -8,13 +8,15 @@ import { ActionForm } from "@/components/admin/action-form";
 import { ConfirmAction } from "@/components/admin/confirm-action";
 import { MoneyInput } from "@/components/admin/money-input";
 import { PhotoManager } from "@/components/admin/photo-manager";
+import { SizeChart } from "@/components/admin/size-chart";
 import { Textarea } from "@/components/ui/textarea";
 import { button, card, field } from "@/components/admin/ui";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { requireAdmin } from "@/lib/auth/admin";
+import { sizeChartKey } from "@/lib/content";
 import { db } from "@/lib/db";
-import { categories, productImages, products, variants } from "@/lib/db/schema";
+import { categories, productImages, products, storeSettings, variants } from "@/lib/db/schema";
 import { deleteProduct } from "../../../photo-actions";
 import { addSize, deleteSize, saveProduct, saveStock } from "../../../actions";
 
@@ -31,11 +33,12 @@ async function Product({ params }: Pick<PageProps<"/admin/produk/[id]">, "params
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
 
-  const [[product], rows, photos, groups] = await Promise.all([
+  const [[product], rows, photos, groups, [settings]] = await Promise.all([
     db.select().from(products).where(eq(products.id, id)),
     db.select().from(variants).where(eq(variants.productId, id)).orderBy(asc(variants.position)),
     db.select().from(productImages).where(eq(productImages.productId, id)).orderBy(asc(productImages.position)),
     db.select().from(categories).orderBy(asc(categories.nameId)),
+    db.select({ content: storeSettings.content }).from(storeSettings),
   ]);
   if (!product) notFound();
 
@@ -97,6 +100,8 @@ async function Product({ params }: Pick<PageProps<"/admin/produk/[id]">, "params
           </CollapsibleContent>
         </Collapsible>
       </section>
+
+      <SizeChart productId={product.id} url={settings.content[sizeChartKey(product.id)] ?? ""} />
 
       <section className={card}>
         <h2 className="font-semibold">Detail</h2>

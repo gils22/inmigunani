@@ -28,11 +28,8 @@ const text = {
     pickSize: "Pilih ukuran dulu, ya.",
     soldOut: "Stok habis.",
     // Info lipat: sama untuk semua produk, jadi jangan menyebut jenis barang tertentu.
-    info: [
-      { title: "Pemesanan & pengiriman", body: "Pesanan dilakukan lewat WhatsApp. Tanyakan ongkos kirim dan estimasi sampai kepada kami." },
-      { title: "Ukuran & detail", body: "Belum yakin soal ukuran atau detail produk? Tanyakan lewat WhatsApp sebelum memesan." },
-      { title: "Bahan & perawatan", body: "Ingin tahu bahan atau cara merawat produk ini? Kami bantu jelaskan lewat WhatsApp." },
-    ],
+    order: { title: "Pemesanan & pengiriman", body: "Pesanan dilakukan lewat WhatsApp. Tanyakan ongkos kirim dan estimasi sampai kepada kami." },
+    sizeChart: "Tabel ukuran",
     more: "Kamu mungkin juga suka",
     all: "Semua produk",
   },
@@ -45,11 +42,8 @@ const text = {
     quantity: "Quantity",
     pickSize: "Please choose a size first.",
     soldOut: "Sold out.",
-    info: [
-      { title: "Ordering & delivery", body: "Orders are placed on WhatsApp. Ask us about shipping cost and delivery time." },
-      { title: "Size & details", body: "Not sure about the size or details? Ask us on WhatsApp before ordering." },
-      { title: "Material & care", body: "Want to know the material or how to care for this item? We are happy to explain on WhatsApp." },
-    ],
+    order: { title: "Ordering & delivery", body: "Orders are placed on WhatsApp. Ask us about shipping cost and delivery time." },
+    sizeChart: "Size chart",
     more: "You might also like",
     all: "All products",
   },
@@ -149,7 +143,7 @@ export function ProductDetail({ product }: { product: Product }) {
                         fill
                         priority={index === 0}
                         sizes="(min-width: 1024px) 670px, 100vw"
-                        className="object-contain p-[10%]"
+                        className="object-contain p-[2%]"
                       />
                     </div>
                   </CarouselItem>
@@ -229,12 +223,18 @@ export function ProductDetail({ product }: { product: Product }) {
             </div>
 
             <Accordion className="mt-6 border-y border-neutral-100">
-              {t.info.map(({ title, body }, index) => (
-                <AccordionItem key={index} value={index}>
-                  <AccordionTrigger className="cursor-pointer py-3.5 text-base font-normal hover:no-underline">{title}</AccordionTrigger>
-                  <AccordionContent className="pb-4 text-neutral-600">{body}</AccordionContent>
+              <AccordionItem value="order">
+                <AccordionTrigger className="cursor-pointer py-3.5 text-base font-normal hover:no-underline">{t.order.title}</AccordionTrigger>
+                <AccordionContent className="pb-4 text-neutral-600">{t.order.body}</AccordionContent>
+              </AccordionItem>
+              {product.sizeChart && (
+                <AccordionItem value="size">
+                  <AccordionTrigger className="cursor-pointer py-3.5 text-base font-normal hover:no-underline">{t.size}</AccordionTrigger>
+                  <AccordionContent className="pb-4">
+                    <Image src={product.sizeChart} alt={`${t.sizeChart} ${name}`} width={1600} height={1600} sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
+                  </AccordionContent>
                 </AccordionItem>
-              ))}
+              )}
             </Accordion>
           </div>
         </div>

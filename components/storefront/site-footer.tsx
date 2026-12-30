@@ -1,68 +1,69 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { photoFor, textFor } from "@/lib/content";
 import { isShown } from "@/lib/features";
+import { footerLinks } from "@/lib/footer";
 import { useCatalog } from "./catalog-context";
-import { FooterWordmark } from "./footer-wordmark";
 import { useLang } from "./language";
 import { Reveal } from "./reveal";
 import { toTop } from "./to-top";
 
-const links = [
-  { key: "home" as const, href: "/" },
-  { key: "products" as const, href: "/products" },
-  { key: "about" as const, href: "/about" },
-].filter((item) => isShown(item.href));
-
 const text = {
-  id: {
-    navigation: "Navigasi",
-    home: "Beranda",
-    products: "Produk",
-    about: "Tentang",
-    connect: "Terhubung",
-    visit: "Kunjungi kami",
-    tagline: "Kopi dan merchandise dari Pakualaman, Yogyakarta.",
-  },
-  en: {
-    navigation: "Navigation",
-    home: "Home",
-    products: "Products",
-    about: "About",
-    connect: "Connect",
-    visit: "Visit us",
-    tagline: "Coffee and merchandise from Pakualaman, Yogyakarta.",
-  },
+  id: { menu: "Menu", visit: "Kunjungi kami" },
+  en: { menu: "Menu", visit: "Visit us" },
 };
 
 const heading = "text-xl font-bold";
 const link = "transition-opacity hover:opacity-60";
 
 export function SiteFooter() {
-  const { info } = useCatalog();
-  const t = text[useLang()];
+  const { info, content } = useCatalog();
+  const lang = useLang();
+  const t = text[lang];
+  const photo = photoFor(content, "footerPhoto");
+  const tagline = textFor(content, "footerTagline", lang);
+  const links = footerLinks(content, info.instagram).filter((item) => isShown(item.url));
 
   return (
-    <footer className="overflow-hidden bg-black px-4 pb-8 pt-16 text-[#f4efe9] sm:px-6 sm:pt-24">
+    <footer className={`relative isolate flex flex-col gap-6 overflow-hidden bg-black px-4 pb-8 pt-10 text-white sm:px-6 sm:pt-14`}>
+      {photo && (
+        <div className="absolute inset-0 -z-10">
+          <Image src={photo} alt="" fill sizes="100vw" className="object-cover" />
+          {/* Lapisan gelap tipis supaya teks putih terbaca. */}
+          <span className="absolute inset-0 bg-black/45" />
+        </div>
+      )}
+      <div className="mx-auto w-full max-w-[1392px]">
+        <Link href="/" onClick={toTop} className="inline-block">
+          <Image src={photoFor(content, "logo")} alt="in.migunani, beranda" width={160} height={54} className="h-auto max-h-20 w-[140px] object-contain object-left sm:w-[180px]" />
+        </Link>
+      </div>
       <div className="mx-auto w-full max-w-[1392px]">
         <Reveal>
-          <div className="grid gap-10 text-center sm:grid-cols-3 sm:text-left lg:grid-cols-[1fr_1fr_1.4fr_1.6fr]">
-            <nav aria-label={t.navigation}>
-              <h2 className={heading}>{t.navigation}</h2>
-              <ul className="mt-4 space-y-3">
-                {links.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} onClick={item.href === "/" ? toTop : undefined} className={link}>{t[item.key]}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div>
-              <h2 className={heading}>{t.connect}</h2>
-              <p className="mt-4">
-                <a href={info.instagram} target="_blank" rel="noreferrer" className={link}>Instagram</a>
-              </p>
-            </div>
+          <div className="grid gap-10 sm:grid-cols-[1fr_1.4fr_1.6fr]">
+            {links.length > 0 ? (
+              <nav aria-label={t.menu}>
+                <h2 className={heading}>{t.menu}</h2>
+                <ul className="mt-4 space-y-3">
+                  {links.map((item, index) => {
+                    const label = (lang === "en" && item.en) || item.label;
+                    return (
+                      <li key={index}>
+                        {item.url.startsWith("/") ? (
+                          <Link href={item.url} onClick={item.url === "/" ? toTop : undefined} className={link}>{label}</Link>
+                        ) : (
+                          <a href={item.url} target="_blank" rel="noreferrer" className={link}>{label}</a>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            ) : (
+              <div />
+            )}
             <div>
               <h2 className={heading}>{t.visit}</h2>
               <address className="mt-4 space-y-3 not-italic">
@@ -72,11 +73,10 @@ export function SiteFooter() {
                 {info.hours && <p className="whitespace-pre-line">{info.hours}</p>}
               </address>
             </div>
-            <p className="text-lg leading-7 sm:col-span-3 lg:col-span-1 lg:max-w-xs lg:justify-self-end lg:text-right">{t.tagline}</p>
+            {tagline && <p className="whitespace-pre-line text-lg leading-7 sm:max-w-xs sm:justify-self-end sm:text-right">{tagline}</p>}
           </div>
         </Reveal>
-        <FooterWordmark />
-        <div className="flex flex-col-reverse items-center gap-3 text-sm text-[#f4efe9]/70 sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-white/20 pt-6 text-sm text-white/70 sm:flex-row sm:justify-between">
           <p>© 2026 in.migunani</p>
           <p className="flex gap-3">
             <Link href="/privacy" className={link}>Privacy Policy</Link>

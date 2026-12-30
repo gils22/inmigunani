@@ -12,9 +12,9 @@ export function TextSection({ section, content }: { section: Section; content: C
     <label key={name} className="block text-sm">
       {label}
       {long ? (
-        <Textarea key={content[name]} name={name} maxLength={500} defaultValue={content[name] ?? ""} placeholder={placeholder} className={`${field} mt-1 h-auto min-h-24 py-2.5`} />
+        <Textarea key={content[name]} name={name} maxLength={500} defaultValue={content[name] ?? ""} placeholder={placeholder || "Kosong: tidak ditampilkan"} className={`${field} mt-1 h-auto min-h-24 py-2.5`} />
       ) : (
-        <input key={content[name]} name={name} maxLength={500} defaultValue={content[name] ?? ""} placeholder={placeholder} className={`${field} mt-1`} />
+        <input key={content[name]} name={name} maxLength={500} defaultValue={content[name] ?? ""} placeholder={placeholder || "Kosong: tidak ditampilkan"} className={`${field} mt-1`} />
       )}
     </label>
   );

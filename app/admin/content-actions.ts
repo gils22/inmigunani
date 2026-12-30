@@ -5,6 +5,8 @@ import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth/admin";
 import { photoSlots, textSections, type PhotoKey, type Section } from "@/lib/content";
 import { db } from "@/lib/db";
+import { isShown } from "@/lib/features";
+import { isFooterUrl, MAX_FOOTER_LINKS } from "@/lib/footer";
 import { storeSettings } from "@/lib/db/schema";
 import { imageKind, MAX_BYTES } from "@/lib/image";
 import { defaultRecap } from "@/lib/recap";
@@ -23,6 +25,21 @@ export async function saveTexts(_: State, data: FormData): Promise<State> {
   if (!Object.hasOwn(textSections, section)) return { error: "Bagian tidak dikenal." };
   const keys = textSections[section as Section].fields.flatMap((field) => [field.key, `${field.key}En`]);
   await merge(Object.fromEntries(keys.map((key) => [key, String(data.get(key) ?? "").trim().slice(0, 500)])));
+  return { ok: "Disimpan." };
+}
+
+export async function saveFooterLinks(_: State, data: FormData): Promise<State> {
+  await requireAdmin();
+  const column = (name: string, max: number) => data.getAll(name).map((value) => String(value).trim().slice(0, max));
+  const labels = column("label", 40);
+  const english = column("en", 40);
+  const urls = column("url", 300);
+  if (labels.length > MAX_FOOTER_LINKS) return { error: `Maksimal ${MAX_FOOTER_LINKS} menu.` };
+  const links = labels.map((label, i) => ({ label, en: english[i] ?? "", url: urls[i] ?? "" }));
+  if (links.some((link) => !link.label || !isFooterUrl(link.url))) return { error: "Isi nama menu dan tautan yang diawali https:// atau /." };
+  const hidden = links.find((link) => !isShown(link.url));
+  if (hidden) return { error: `Halaman ${hidden.url} sedang disembunyikan, jadi belum bisa dipasang.` };
+  await merge({ footerLinks: JSON.stringify(links) });
   return { ok: "Disimpan." };
 }
 

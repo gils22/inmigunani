@@ -52,7 +52,7 @@ export function AboutContent() {
       <div className="bg-[#f4f4f4]">
         <Reveal>
           <section className="px-5 py-20 text-center">
-            <Image src="/logo.png" alt="in.migunani" width={160} height={54} className="mx-auto h-auto w-[160px]" />
+            <Image src={photoFor(content, "logo")} alt="in.migunani" width={160} height={54} className="mx-auto h-auto max-h-24 w-[160px] object-contain" />
             <p className="mx-auto mt-8 max-w-[860px] text-2xl font-medium leading-snug sm:text-[34px]">{t.quote}</p>
           </section>
         </Reveal>

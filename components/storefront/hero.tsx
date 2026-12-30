@@ -31,11 +31,8 @@ export function Hero() {
   return (
     <section className="relative isolate flex h-[calc(100svh-96px)] max-h-[820px] min-h-[560px] flex-col justify-between overflow-hidden bg-[#a1988c] p-6 sm:p-10">
       {photo ? (
-        <div className="absolute inset-0 -z-10">
-          <Image src={photo} alt="" fill priority sizes="(min-width: 1440px) 1392px, 100vw" className="object-cover" />
-          {/* Gradasi supaya judul dan tombol putih tetap terbaca. */}
-          <span className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/50" />
-        </div>
+        // Foto berlatar putih: tanpa gradasi gelap, karena judulnya hitam.
+        <Image src={photo} alt="" fill priority sizes="(min-width: 1440px) 1392px, 100vw" className="-z-10 object-cover" />
       ) : (
         <div className="absolute inset-x-0 bottom-0 top-[30%] -z-10 flex items-end justify-center pb-20 sm:top-[22%] sm:pb-0 lg:justify-end lg:pr-[6%]">
           <Image
@@ -59,17 +56,17 @@ export function Hero() {
         </div>
       )}
 
-      <h1 className="animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none max-w-[900px] text-[34px] font-bold uppercase leading-[1.1] text-white sm:text-[54px]">
+      <h1 className="animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none max-w-[900px] text-[34px] font-bold uppercase leading-[1.1] text-black sm:text-[54px]">
         {textFor(content, "heroTitle", lang)}
       </h1>
 
       <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none flex items-center gap-4">
         {SHOW.productsPage && (
-          <Link href="/products" className="inline-flex min-h-12 items-center rounded-full bg-white px-8 text-base font-medium text-black transition-colors hover:bg-black hover:text-white">
+          <Link href="/products" className="inline-flex min-h-12 items-center rounded-full border border-black bg-black px-8 text-base font-medium text-white transition-colors hover:bg-white hover:text-black">
             {t.cta}
           </Link>
         )}
-        <span className="hidden text-base font-semibold text-white sm:inline">{t.tagline}</span>
+        <span className="hidden text-base font-semibold text-black sm:inline">{t.tagline}</span>
       </div>
     </section>
   );

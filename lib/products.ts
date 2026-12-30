@@ -14,6 +14,8 @@ export type Product = {
   stock: Record<string, number>;
   /** Poin singkat di bawah tombol beli. */
   facts?: Text[];
+  /** Gambar tabel ukuran; kosong kalau admin belum mengunggahnya. */
+  sizeChart?: string;
 };
 
 export type StoreInfo = {

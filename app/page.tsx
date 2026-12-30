@@ -44,7 +44,7 @@ export default async function Home() {
       {SHOW.story && <BrandStory />}
       <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 sm:pb-24">
         {SHOW.collections && <Collections />}
-        <ContactBanner />
+        {SHOW.social && <ContactBanner />}
       </div>
       <SiteFooter />
     </main>

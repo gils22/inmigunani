@@ -1,11 +1,12 @@
 "use server";
 
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
+import { sizeChartKey } from "@/lib/content";
 import { db } from "@/lib/db";
-import { categories, productImages, products, variants } from "@/lib/db/schema";
+import { categories, productImages, products, storeSettings, variants } from "@/lib/db/schema";
 import { imageKind, MAX_BYTES } from "@/lib/image";
 import { putPhoto, removePhoto } from "@/lib/storage";
 import type { State } from "./actions";
@@ -66,6 +67,40 @@ export async function deletePhoto(productId: string, id: string): Promise<State>
   return {};
 }
 
+async function sizeChartOf(productId: string) {
+  const [settings] = await db.select({ content: storeSettings.content }).from(storeSettings);
+  return settings.content[sizeChartKey(productId)] ?? "";
+}
+
+export async function uploadSizeChart(data: FormData): Promise<State> {
+  await requireAdmin();
+  const productId = String(data.get("productId"));
+  const [product] = /^[0-9a-f-]{36}$/.test(productId) ? await db.select({ id: products.id }).from(products).where(eq(products.id, productId)) : [];
+  if (!product) return { error: "Produk tidak ditemukan." };
+  const file = data.get("file");
+  if (!(file instanceof Blob) || file.size === 0 || file.size > MAX_BYTES) return { error: "Gambar kosong atau lebih dari 4 MB." };
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const image = imageKind(bytes);
+  if (!image) return { error: "Gunakan gambar JPG, PNG, atau WebP." };
+
+  const old = await sizeChartOf(productId);
+  const url = await putPhoto(`${productId}/${crypto.randomUUID()}.${image.ext}`, bytes, image.type);
+  // Digabung dalam satu perintah supaya isian lain tidak tertimpa.
+  await db.update(storeSettings).set({ content: sql`${storeSettings.content} || ${JSON.stringify({ [sizeChartKey(productId)]: url })}::jsonb` });
+  await removePhoto(old);
+  updateTag("catalog");
+  return { ok: "Gambar disimpan." };
+}
+
+export async function deleteSizeChart(productId: string): Promise<State> {
+  await requireAdmin();
+  const old = await sizeChartOf(productId);
+  await db.update(storeSettings).set({ content: sql`${storeSettings.content} - ${sizeChartKey(productId)}::text` });
+  await removePhoto(old);
+  updateTag("catalog");
+  return {};
+}
+
 /** Produk baru beserta stok awal dan foto pertamanya. */
 export async function addProduct(data: FormData): Promise<State> {
   await requireAdmin();
@@ -115,6 +150,7 @@ export async function deleteProduct(_: State, data: FormData): Promise<State> {
   await requireAdmin();
   const id = String(data.get("id"));
   const photos = await photosOf(id);
+  await deleteSizeChart(id);
   // Ukuran dan foto ikut terhapus (cascade); barang di riwayat pesanan tetap menyimpan nama dan harganya.
   await db.delete(products).where(eq(products.id, id));
   updateTag("catalog");

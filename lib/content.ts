@@ -16,6 +16,19 @@ export const textSections = {
     title: "Banner utama",
     fields: [{ key: "heroTitle", label: "Judul", id: "Cerita yang dipakai setiap hari", en: "Stories you wear every day" }],
   },
+  newArrivals: {
+    title: "Rilis terbaru",
+    // Tanpa teks bawaan: yang dikosongkan tidak ditampilkan.
+    fields: [
+      { key: "newTitle", label: "Judul", id: "", en: "" },
+      { key: "newSubtitle", label: "Keterangan", id: "", en: "", long: true },
+    ],
+  },
+  footer: {
+    title: "Teks footer",
+    // Tanpa teks bawaan: yang dikosongkan tidak ditampilkan.
+    fields: [{ key: "footerTagline", label: "Teks di footer", id: "", en: "", long: true }],
+  },
   story: {
     title: "Cerita kedai",
     fields: [
@@ -49,6 +62,7 @@ export const textSections = {
 export type Section = keyof typeof textSections;
 
 export const photoSlots = {
+  logo: { label: "Logo", fallback: "/logo.png", empty: "" },
   heroPhoto: { label: "Foto banner utama", fallback: "", empty: "Sekarang memakai gambar dua kaos." },
   placePhoto: { label: "Koleksi: Kedai", fallback: "/foto/kedai.jpg", empty: "" },
   coffeePhoto: { label: "Koleksi: Kopi", fallback: "/foto/kopi.jpg", empty: "" },
@@ -59,6 +73,8 @@ export const photoSlots = {
   productsPhoto: { label: "Banner halaman Produk", fallback: "/foto/produk.jpg", empty: "" },
   privacyPhoto: { label: "Banner halaman Privacy Policy", fallback: "/foto/privasi.jpg", empty: "" },
   instagramPhoto: { label: "Tangkapan layar Instagram", fallback: "/foto/instagram.png", empty: "" },
+  footerPhoto: { label: "Gambar footer", fallback: "", empty: "Belum ada gambar: footer berlatar hitam." },
+  loginPhoto: { label: "Gambar halaman login", fallback: "/foto/kedai.jpg", empty: "" },
   gallery1: { label: "Galeri 1", fallback: "/foto/sosmed.jpg", empty: "" },
   gallery2: { label: "Galeri 2", fallback: "/foto/kedai.jpg", empty: "" },
   gallery3: { label: "Galeri 3", fallback: "/foto/kopi.jpg", empty: "" },
@@ -73,5 +89,8 @@ export function textFor(content: Content, key: string, lang: "id" | "en") {
   const fallback = defaults.get(key)![lang];
   return (lang === "en" ? content[`${key}En`] || content[key] : content[key]) || fallback;
 }
+
+/** Size chart disimpan per produk di isian yang sama dengan foto banner. */
+export const sizeChartKey = (productId: string) => `sizeChart:${productId}`;
 
 export const photoFor = (content: Content, key: PhotoKey) => content[key] || photoSlots[key].fallback;

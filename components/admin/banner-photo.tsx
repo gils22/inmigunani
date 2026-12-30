@@ -43,7 +43,7 @@ export function BannerPhoto({ slot, label, photo, custom, empty }: { slot: Photo
     <div className={card}>
       <h3 className="text-sm font-medium">{label}</h3>
       <div className="relative mt-2 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[12px] bg-[#f4f4f4]">
-        {photo ? <Image src={photo} alt="" fill sizes="(min-width: 640px) 440px, 100vw" className="object-cover" /> : <p className="px-4 text-center text-sm text-neutral-500">{empty}</p>}
+        {photo ? <Image src={photo} alt="" fill sizes="(min-width: 640px) 440px, 100vw" className={slot === "logo" ? "object-contain p-4" : "object-cover"} /> : <p className="px-4 text-center text-sm text-neutral-500">{empty}</p>}
       </div>
       {error && <p role="alert" className="mt-2 text-sm text-red-600">{error}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">

@@ -4,6 +4,7 @@ import { ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { photoFor } from "@/lib/content";
 import { isShown } from "@/lib/features";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -35,7 +36,7 @@ export function SiteHeader() {
   const lang = useLang();
   const t = text[lang];
   const [open, setOpen] = useState(false);
-  const { products } = useCatalog();
+  const { products, content } = useCatalog();
   const count = useCart().reduce((sum, item) => (products.some((product) => product.slug === item.slug) ? sum + item.qty : sum), 0);
 
   useEffect(() => {
@@ -77,7 +78,7 @@ export function SiteHeader() {
           )}
 
           <Link href="/" onClick={(event) => { setOpen(false); toTop(event); }} className="justify-self-center">
-            <Image src="/logo.png" alt="in.migunani, beranda" width={160} height={54} priority className="h-auto w-[96px] sm:w-[132px]" />
+            <Image src={photoFor(content, "logo")} alt="in.migunani, beranda" width={160} height={54} priority className="h-auto max-h-12 w-[96px] object-contain sm:w-[132px]" />
           </Link>
 
           <div className="flex items-center gap-1 justify-self-end sm:gap-3">

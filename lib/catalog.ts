@@ -1,6 +1,7 @@
 import "server-only";
 import { asc, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
+import { sizeChartKey } from "./content";
 import { db } from "./db";
 import { categories, productImages, products, storeSettings, variants } from "./db/schema";
 import { isSoldOut, type Catalog } from "./products";
@@ -28,6 +29,7 @@ export async function getCatalog(): Promise<Catalog> {
         name: { id: product.nameId, en: product.nameEn },
         price: product.price,
         facts: product.facts,
+        sizeChart: settings.content[sizeChartKey(product.id)] ?? "",
         images: imageRows
           .filter((image) => image.productId === product.id)
           .map((image) => ({ src: image.url, label: { id: image.labelId, en: image.labelEn } })),
