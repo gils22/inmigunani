@@ -36,8 +36,9 @@ export function SiteFooter() {
         </div>
       )}
       <div className="mx-auto w-full max-w-[1392px]">
+        {/* Logo diputihkan karena latarnya gelap; hanya cocok untuk logo satu warna berlatar transparan. */}
         <Link href="/" onClick={toTop} className="inline-block">
-          <Image src={photoFor(content, "logo")} alt="in.migunani, beranda" width={160} height={54} className="h-auto max-h-20 w-[140px] object-contain object-left sm:w-[180px]" />
+          <Image src={photoFor(content, "logo")} alt="in.migunani, beranda" width={160} height={54} className="h-auto max-h-20 w-[140px] object-contain object-left brightness-0 invert sm:w-[180px]" />
         </Link>
       </div>
       <div className="mx-auto w-full max-w-[1392px]">
